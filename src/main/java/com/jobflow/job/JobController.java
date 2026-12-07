@@ -3,11 +3,13 @@ package com.jobflow.job;
 
 import com.jobflow.job.dto.CreateJobRequest;
 import com.jobflow.job.dto.JobResponse;
+import com.jobflow.security.UserPrincipal;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -21,8 +23,8 @@ public class JobController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public JobResponse create(@Valid @RequestBody CreateJobRequest request) {
-        return jobService.create(request);
+    public JobResponse create(@Valid @RequestBody CreateJobRequest request, @AuthenticationPrincipal UserPrincipal principal) {
+        return jobService.create(request, principal.getId());
     }
 
     @GetMapping

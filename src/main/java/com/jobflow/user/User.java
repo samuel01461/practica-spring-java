@@ -25,6 +25,10 @@ public class User {
     @OneToMany(mappedBy = "recruiter")
     private List<Job> jobs = new ArrayList<>();
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserRole role = UserRole.CANDIDATE;
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public User() {}
@@ -61,4 +65,7 @@ public class User {
         return createdAt;
     }
 
+    public UserRole getRole() {
+        return role;
+    }
 }

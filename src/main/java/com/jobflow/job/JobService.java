@@ -22,8 +22,8 @@ public class JobService {
     }
 
     @Transactional
-    public JobResponse create(CreateJobRequest request) {
-        User recruiter = userRepository.findById(request.recruiterId()).orElseThrow(
+    public JobResponse create(CreateJobRequest request, Long recruiterId) {
+        User recruiter = userRepository.findById(recruiterId).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Recruiter no encontrado"));
         Job job = new Job();
 
